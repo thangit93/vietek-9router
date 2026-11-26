@@ -1,0 +1,26 @@
+FROM decolua/9router:latest
+
+USER root
+
+RUN apk add --no-cache \
+    chromium \
+    xvfb \
+    xauth \
+    x11vnc \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont
+
+ENV DISPLAY=:99
+ENV CHROME_PATH=/usr/bin/chromium
+ENV NINEROUTER_BROWSER_BIN=/usr/bin/chromium
+
+COPY start-browser.sh /start-browser.sh
+
+RUN chmod +x /start-browser.sh
+
+ENTRYPOINT ["/start-browser.sh"]
+CMD ["node", "custom-server.js"]
+
